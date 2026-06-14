@@ -1,10 +1,7 @@
 import sqlite3
 
-def connect():
-    return sqlite3.connect("inventory.db")
-
 def create_tables():
-    conn = connect()
+    conn = sqlite3.connect("inventory.db")
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -29,4 +26,3 @@ def create_tables():
 
     conn.commit()
     conn.close()
-    create_tables()
